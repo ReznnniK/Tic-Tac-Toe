@@ -1,18 +1,12 @@
+import Player from "./components/Player";
 function App() {
   return (
     <main>
       <div id="game-container">
         {" "}
         <ol id="players">
-          PLAYERS_SECTION
-          <li>
-            <span className="player-name">player1</span>
-            <span className="player-symbol">X</span>
-          </li>
-          <li>
-            <span className="player-name">player2</span>
-            <span className="player-symbol">O</span>
-          </li>
+          <Player playerName={"Player 1"} playerSymbol={"X"} />
+          <Player playerName={"Player 2"} playerSymbol={"O"} />
         </ol>{" "}
         GAME_BOARD_SECTION
       </div>
