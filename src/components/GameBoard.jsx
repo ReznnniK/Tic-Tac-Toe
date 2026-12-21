@@ -5,8 +5,9 @@ const initialBoard = [
   [null, null, null],
 ];
 
-export default function GameBoard() {
+export default function GameBoard({ onSelectSquare, currentSelectedPlayer }) {
   const [gameBoard, setGameBoard] = useState(initialBoard);
+
   ///Grid 3x3
   const handleClick = (rowIndex, colIndex) => {
     setGameBoard((prevGameBoard) => {
@@ -16,9 +17,10 @@ export default function GameBoard() {
       const newGameBoard = [
         ...prevGameBoard.map((innerArray) => [...innerArray]), //deep copy by using spread and map
       ];
-      newGameBoard[rowIndex][colIndex] = "X";
+      newGameBoard[rowIndex][colIndex] = currentSelectedPlayer;
       return newGameBoard;
     });
+    onSelectSquare();
   };
   return (
     <ol id="game-board">
